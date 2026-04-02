@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story: Divyansh & Gourav</title>
+    <!-- Modern Elegant Fonts for a Love theme -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* CSS Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0d0d0d;
+            /* Deep Charcoal/Black */
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #0d0d0d;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .loading-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 24px;
+            letter-spacing: 2px;
+            animation: pulse 1.5s infinite ease-in-out;
+            color: #ff8fa3;
+            /* Romantic Pink */
+        }
+
+        .loading-bar-container {
+            width: 250px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+        }
+
+        .loading-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: #ffb6c1;
+            /* Blush Pink */
+            transition: width 0.1s ease;
+        }
+
+        /* Core Video sequence canvas container */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        #hero-lightpass {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Anti-gravity Particles Canvas */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* Scroll Anchor */
+        #content-overlay {
+            position: relative;
+            z-index: 10;
+            height: 500vh;
+            /* Scroll duration length */
+        }
+
+        /* Static UI Overlay fixed text layer */
+        .quotes-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            pointer-events: none;
+        }
+
+        /* Romantic Hero Text */
+        .hero-text {
+            position: absolute;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+            line-height: 1.2;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .hero-text span {
+            font-family: 'Outfit', sans-serif;
+            color: #ff8fa3;
+            /* Deep Pink accent */
+            font-weight: 300;
+            display: block;
+            margin-top: 15px;
+            font-size: 2.2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* Quotes */
+        .quote {
+            position: absolute;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-style: italic;
+            font-weight: 400;
+            text-shadow: 0 5px 25px rgba(0, 0, 0, 0.9);
+            max-width: 900px;
+            padding: 0 30px;
+            opacity: 0;
+            color: #ffffff;
+            line-height: 1.5;
+            transform: translateY(20px);
+            /* Pre-animate state */
+        }
+
+        /* Responsiveness */
+        @media (max-width: 768px) {
+            .hero-text {
+                font-size: 2.5rem;
+            }
+
+            .hero-text span {
+                font-size: 1.2rem;
+            }
+
+            .quote {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loading-text">Gathering Our Memories...</div>
+        <div class="loading-bar-container">
+            <div class="loading-bar" id="loading-bar"></div>
+        </div>
+    </div>
+
+    <!-- Background Image Canvas -->
+    <div id="canvas-container">
+        <canvas id="hero-lightpass"></canvas>
+    </div>
+
+    <!-- Hearts Particles -->
+    <canvas id="particles"></canvas>
+
+    <!-- Scroll & Trigger -->
+    <div id="content-overlay"></div>
+
+    <!-- Fixed Text UI -->
+    <div class="quotes-container">
+        <h1 class="hero-text">Divyansh ❤️ Gourav <br><span>Meri Zindagi, Mera Ishq</span></h1>
+
+        <div class="quote quote-1">"Meri har saans par bas tumhara hi naam likha hai..."</div>
+        <div class="quote quote-2">"Zindagi ke har safar mein, mujhe sirf bahon mein tera saath chahiye."</div>
+        <div class="quote quote-3">"Tum meri wo chahat ho, jiske bina mera wajood adhura hai."</div>
+    </div>
+
+    <!-- Scripts from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+
+    <script>
+        // --- 1. Lenis Smooth Scroll ---
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            smooth: true
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Sync GSAP ScrollTrigger with Lenis
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0, 0);
+
+
+        // --- 2. Canvas Image Sequence & Preloader ---
+        const canvas = document.getElementById("hero-lightpass");
+        const context = canvas.getContext("2d", { alpha: false });
+
+        const frameCount = 165;
+        const currentFrame = index => `images/ezgif-frame-${index.toString().padStart(3, '0')}.jpg`;
+
+        const images = new Array(frameCount);
+        const imageSeq = { frame: 1 };
+
+        let loadedImages = 0;
+        const loadingBar = document.getElementById('loading-bar');
+        const preloader = document.getElementById('preloader');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            render();
+        }
+        window.addEventListener("resize", resizeCanvas);
+
+        // Parallel Image Loading
+        function loadAllImages() {
+            for (let i = 0; i < frameCount; i++) {
+                const imgObj = new Image();
+                imgObj.src = currentFrame(i + 1);
+                images[i] = imgObj;
+
+                // For the very first image, try rendering it ASAP
+                if (i === 0) {
+                    imgObj.onload = () => {
+                        loadedImages++;
+                        resizeCanvas();
+                        updateProgress();
+                    };
+                    imgObj.onerror = () => {
+                        loadedImages++;
+                        resizeCanvas();
+                        updateProgress();
+                    }
+                } else {
+                    imgObj.onload = () => {
+                        loadedImages++;
+                        updateProgress();
+                    };
+                    imgObj.onerror = () => {
+                        loadedImages++;
+                        updateProgress();
+                    }
+                }
+            }
+        }
+        loadAllImages();
+
+        function updateProgress() {
+            const progress = (loadedImages / frameCount) * 100;
+            loadingBar.style.width = `${progress}%`;
+
+            if (loadedImages === frameCount) {
+                setTimeout(() => {
+                    gsap.to(preloader, {
+                        opacity: 0,
+                        duration: 1.5, // Slow fade out for romantic feel
+                        ease: "power2.out",
+                        onComplete: () => {
+                            preloader.style.display = 'none';
+                            initAnimation();
+                        }
+                    });
+                }, 800);
+            }
+        }
+
+        function render() {
+            // Constrain frame index safely
+            let curFrameIndex = Math.floor(imageSeq.frame) - 1;
+            if (curFrameIndex < 0) curFrameIndex = 0;
+            if (curFrameIndex > frameCount - 1) curFrameIndex = frameCount - 1;
+
+            const curImg = images[curFrameIndex];
+
+            if (!curImg || !curImg.complete || curImg.naturalWidth === 0) {
+                // If frame fails or is loading, fill background
+                context.fillStyle = "#0d0d0d";
+                context.fillRect(0, 0, canvas.width, canvas.height);
+                return;
+            }
+
+            // Scaled cover drawing (fills screen)
+            const hRatio = canvas.width / curImg.width;
+            const vRatio = canvas.height / curImg.height;
+            const ratio = Math.max(hRatio, vRatio);
+
+            const centerShift_x = (canvas.width - curImg.width * ratio) / 2;
+            const centerShift_y = (canvas.height - curImg.height * ratio) / 2;
+
+            context.fillStyle = "#0d0d0d";
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(curImg, 0, 0, curImg.width, curImg.height,
+                centerShift_x, centerShift_y, curImg.width * ratio, curImg.height * ratio);
+        }
+
+        // --- 3. Animations & Waypoints ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        function initAnimation() {
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#content-overlay",
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 1.5 // Added more smoothing for romantic soft scrubs
+                }
+            });
+
+            tl.to(imageSeq, {
+                frame: frameCount,
+                ease: "none",
+                duration: 100,
+                onUpdate: render
+            }, 0);
+
+            // Layered fade effects
+            tl.to(".hero-text", { opacity: 0, y: -50, scale: 0.95, duration: 15, ease: "power1.inOut" }, 0);
+
+            tl.to(".quote-1", { opacity: 1, y: 0, duration: 10, ease: "power2.out" }, 15);
+            tl.to(".quote-1", { opacity: 0, y: -30, duration: 10, ease: "power2.in" }, 35);
+
+            tl.to(".quote-2", { opacity: 1, y: 0, duration: 10, ease: "power2.out" }, 45);
+            tl.to(".quote-2", { opacity: 0, y: -30, duration: 10, ease: "power2.in" }, 65);
+
+            tl.to(".quote-3", { opacity: 1, y: 0, duration: 10, ease: "power2.out" }, 75);
+            tl.to(".quote-3", { opacity: 0, y: -30, duration: 10, ease: "power2.in" }, 95);
+        }
+
+        // --- 4. Beautiful Heart Particles System ---
+        const pCanvas = document.getElementById("particles");
+        const pCtx = pCanvas.getContext("2d");
+
+        let pW = pCanvas.width = window.innerWidth;
+        let pH = pCanvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            pW = pCanvas.width = window.innerWidth;
+            pH = pCanvas.height = window.innerHeight;
+        });
+
+        let mouse = { x: -1000, y: -1000 };
+        // Gentle tracking for interacting
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        class HeartParticle {
+            constructor() {
+                this.x = Math.random() * pW;
+                this.y = Math.random() * pH;
+                this.size = Math.random() * 10 + 6; // Bigger hearts
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5 - 0.3; // Moves gently upward
+                this.baseSpeedX = this.speedX;
+                this.baseSpeedY = this.speedY;
+                this.alpha = Math.random() * 0.5 + 0.1;
+
+                this.angle = Math.random() * Math.PI * 2;
+                this.spinSpeed = (Math.random() - 0.5) * 0.02;
+            }
+
+            update() {
+                const dx = mouse.x - this.x;
+                const dy = mouse.y - this.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                const maxDist = 250; // Interactions radius
+
+                // Repel softly
+                if (distance < maxDist) {
+                    const force = (maxDist - distance) / maxDist;
+                    const dirX = dx / distance;
+                    const dirY = dy / distance;
+                    this.speedX -= dirX * force * 0.5;
+                    this.speedY -= dirY * force * 0.5;
+                }
+
+                // Easing back to natural path
+                this.speedX += (this.baseSpeedX - this.speedX) * 0.01;
+                this.speedY += (this.baseSpeedY - this.speedY) * 0.01;
+
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.angle += this.spinSpeed;
+
+                // Screen wraps
+                if (this.x < -50) this.x = pW + 50;
+                if (this.x > pW + 50) this.x = -50;
+                if (this.y < -50) this.y = pH + 50;
+                if (this.y > pH + 50) this.y = -50;
+            }
+
+            draw() {
+                pCtx.save();
+                pCtx.translate(this.x, this.y);
+                pCtx.rotate(this.angle);
+                const scale = this.size / 20;
+                pCtx.scale(scale, scale);
+
+                // Classic vector heart path
+                pCtx.beginPath();
+                pCtx.moveTo(0, -3);
+                pCtx.bezierCurveTo(0, -3, -2.5, -9, -7.5, -9);
+                pCtx.bezierCurveTo(-16, -9, -16, 0, -16, 0);
+                pCtx.bezierCurveTo(-16, 7, -5.5, 13, 0, 19);
+                pCtx.bezierCurveTo(5.5, 13, 16, 7, 16, 0);
+                pCtx.bezierCurveTo(16, 0, 16, -9, 7.5, -9);
+                pCtx.bezierCurveTo(2.5, -9, 0, -3, 0, -3);
+
+                // Soft pinks
+                pCtx.fillStyle = `rgba(255, 143, 163, ${this.alpha})`;
+                pCtx.fill();
+                pCtx.restore();
+            }
+        }
+
+        const heartsArray = [];
+        for (let i = 0; i < 45; i++) {
+            heartsArray.push(new HeartParticle());
+        }
+
+        function animateParticles() {
+            pCtx.clearRect(0, 0, pW, pH);
+            for (let i = 0; i < heartsArray.length; i++) {
+                heartsArray[i].update();
+                heartsArray[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+    </script>
+</body>
+
+</html>
